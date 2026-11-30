@@ -7,6 +7,7 @@
   <title>Запись на занятие — Кулинарная мастерская</title>
   <link rel="stylesheet" href="styles.css">
   <script src="js/lab09.js" defer></script>
+  <script src="js/lab10.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -21,6 +22,7 @@
       <li><a href="index.html">На главную</a></li>
       <li><a href="index.html#recipes">Карточки рецептов</a></li>
       <li><a href="index.html#schedule">Программа занятий</a></li>
+      <li><a href="#calculator">Калькулятор продуктов</a></li>
       <li><a href="about.html">О проекте</a></li>
       <li><a href="#top">В начало страницы</a></li>
     </ul>
@@ -161,6 +163,55 @@
         <!-- Блок статуса и подтверждения отправки без перезагрузки страницы (пункт 5) -->
         <div id="form-feedback" class="form-feedback" aria-live="polite" hidden></div>
       </form>
+    </section>
+
+    <section id="calculator" class="calc-section">
+      <h2>Расчёт продуктов для мастер-класса (ЛР № 10)</h2>
+      <p>Калькулятор потребности основного продукта для кулинарной группы: <b>число порций × граммы основного продукта</b> в зависимости от выбранного размера порции (вариант 6).</p>
+
+      <form id="form10" class="card calc-form">
+        <fieldset>
+          <legend>Параметры расчёта продуктов</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="count10">Количество порций (от 1 до 10) *</label>
+              <input id="count10" name="count" type="number" min="1" max="10" step="1" required value="2">
+              <small>Целое число порций от 1 до 10 (единица измерения: шт.).</small>
+            </div>
+            <div class="field">
+              <label for="mode10">Размер порции основного продукта *</label>
+              <select id="mode10" name="mode" required>
+                <option value="small">Малый размер (150 г / порция)</option>
+                <option value="regular" selected>Обычный размер (250 г / порция)</option>
+                <option value="large">Большой размер (400 г / порция)</option>
+              </select>
+              <small>Режим раскладки: граммы основного продукта на одну порцию.</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button id="calc-submit-btn" type="submit">Рассчитать раскладку</button>
+          <button id="calc-reset-btn" type="reset">Сбросить расчёт</button>
+        </div>
+      </form>
+
+      <div class="calc-output-wrapper">
+        <h3>Результаты расчёта</h3>
+        <pre id="result10" class="calc-result" aria-live="polite">Нажмите «Рассчитать раскладку» для формирования расчёта.</pre>
+      </div>
+
+      <!-- Исследовательский блок циклов (пункты 7 и 8) -->
+      <div class="collapsible-block">
+        <button id="toggle-research-btn" type="button" class="btn btn-secondary"
+                aria-expanded="false" aria-controls="research-panel">
+          Показать результаты исследования циклов (пункты 7–8)
+        </button>
+        <div id="research-panel" class="collapsible-panel" hidden>
+          <h3>Результаты исследования управляющих конструкций</h3>
+          <pre id="research-output"></pre>
+        </div>
+      </div>
     </section>
   </main>
 

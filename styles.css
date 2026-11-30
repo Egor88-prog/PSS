@@ -679,6 +679,30 @@ input[type=reset] {
   color: #991b1b;
 }
 
+.calc-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--line);
+}
+
+.calc-form {
+  margin-block: 1rem;
+}
+
+.calc-result {
+  margin-block: 1rem;
+  padding: 1rem;
+  background-color: #27201b;
+  color: #fff9f5;
+  border-left: 5px solid var(--accent);
+  border-radius: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 @media (hover: hover) and (pointer: fine) {
   a:hover {
     color: var(--accent-strong);
