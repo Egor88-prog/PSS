@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Гурский Егор, группа 88тп">
-  <title>Запись на занятие — Кулинарная мастерская</title>  <link rel="stylesheet" href="styles.css">
+  <title>Запись на занятие — Кулинарная мастерская</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/lab09.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -27,8 +29,35 @@
   <main class="container">
     <section id="signup">
       <h2>Форма записи</h2>
-      <p>Поля, отмеченные знаком <b>*</b>, обязательны для заполнения. Ограничения длины и диапазона подписаны рядом с каждым полем.</p>
-      <p>Форма отправляет данные методом <code>method="get"</code>: значения всех полей с атрибутом <code>name</code> появятся в адресной строке после нажатия кнопки «Записаться на занятие».</p>
+      <p>Поля, отмеченные знаком <b>*</b>, обязательны для заполнения. В лабораторной работе № 9 форма обрабатывается с помощью JavaScript (DHTML) без перезагрузки страницы.</p>
+
+      <!-- Тематическая карточка мастер-класса с переключением CSS-класса по кнопке (пункт 7) -->
+      <article id="workshop-card" class="card effect-card">
+        <h3>Мастер-класс недели: Осенняя кулинарная мастерская</h3>
+        <p>Практическое занятие по приготовлению блюд осеннего меню: яблочный пирог, овощные салаты и тыквенный десерт.</p>
+        <p>Каждому участнику предоставляется оборудованное рабочее место, набор посуды и свежие продукты.</p>
+        <button id="toggle-card-btn" type="button" class="btn btn-secondary" aria-pressed="false">
+          Выделить карточку мастер-класса
+        </button>
+      </article>
+
+      <!-- Раскрывающийся блок с перечнем продуктов для мастер-класса (пункт 3 и вариант 6) -->
+      <div class="collapsible-block">
+        <button id="toggle-products" type="button" class="btn btn-secondary"
+                aria-expanded="false" aria-controls="products-info">
+          Показать перечень продуктов для мастер-класса
+        </button>
+        <div id="products-info" class="collapsible-panel" hidden>
+          <h3>Перечень продуктов и инвентаря для мастер-класса</h3>
+          <p>В зависимости от выбранного блюда на занятии используются следующие ингредиенты:</p>
+          <ul>
+            <li><strong>Выпечка (Яблочный пирог):</strong> мука высшего сорта (300 г), сливочное масло 82.5% (150 г), яблоки сезонные (3 шт.), корица молотая, тростниковый сахар (80 г), яйцо куриное (1 шт.).</li>
+            <li><strong>Салат (Свежие овощи с зеленью):</strong> спелые грунтовые томаты (2 шт.), хрустящие огурцы (2 шт.), свежая петрушка и укроп (1 пучок), салатные листья, оливковое масло extra virgin, морская соль.</li>
+            <li><strong>Десерт (Тыквенный крем-десерт):</strong> запечённая тыква (250 г), натуральные сливки 33% (100 мл), цветочный мёд (2 ст. л.), ванильный сахар, свежая мята для украшения.</li>
+          </ul>
+          <p><em>Инвентарь (предоставляется мастерской):</em> индивидуальный фартук, поварской нож, разделочная доска, мерный стакан и электронные весы.</p>
+        </div>
+      </div>
 
       <form id="signup-form" name="signup" action="form.html" method="get">
 
@@ -41,6 +70,7 @@
                      required minlength="2" maxlength="40" size="40"
                      placeholder="Например: Иван">
               <small>Обязательное поле. Допустимая длина имени — от 2 до 40 символов.</small>
+              <p id="name-preview" class="live-preview" aria-live="polite">Предварительный просмотр имени: не указано</p>
             </div>
             <div class="field">
               <label for="participant-email">Электронная почта *</label>
@@ -98,11 +128,12 @@
               <label for="dish">Блюдо для приготовления *</label>
               <select id="dish" name="dish" required>
                 <option value="" selected>— выберите блюдо —</option>
-                <option value="baking">Выпечка</option>
-                <option value="salad">Салат</option>
-                <option value="dessert">Десерт</option>
+                <option value="baking">Выпечка (Яблочный пирог)</option>
+                <option value="salad">Салат (Свежие овощи с зеленью)</option>
+                <option value="dessert">Десерт (Тыквенный крем-десерт)</option>
               </select>
-              <small>Обязательное поле. Первый пункт — подсказка с пустым значением <code>value=""</code>, он выбран по умолчанию, пока блюдо не выбрано.</small>
+              <small>Обязательное поле. Выберите интересующее вас направление мастер-класса.</small>
+              <p id="dish-preview" class="dish-preview" aria-live="polite">Выбранное блюдо: блюдо пока не выбрано</p>
             </div>
             <div class="field field-wide">
               <label for="wishes">Пожелания к блюду</label>
@@ -113,12 +144,22 @@
           </div>
         </fieldset>
 
+        <!-- Блок предварительного просмотра параметров заявки -->
+        <div id="live-summary" class="preview-panel">
+          <h3>Предварительный просмотр заявки</h3>
+          <p id="preview-summary-name" aria-live="polite">Имя участника: не указано</p>
+          <p id="preview-summary-dish" aria-live="polite">Выбранное блюдо: блюдо пока не выбрано</p>
+        </div>
+
         <input type="hidden" name="variant" value="6">
 
         <div class="form-actions">
           <input type="submit" value="Записаться на занятие">
           <input type="reset" value="Очистить форму">
         </div>
+
+        <!-- Блок статуса и подтверждения отправки без перезагрузки страницы (пункт 5) -->
+        <div id="form-feedback" class="form-feedback" aria-live="polite" hidden></div>
       </form>
     </section>
   </main>

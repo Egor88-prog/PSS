@@ -332,6 +332,14 @@ textarea:focus-visible,
 .card[data-kind=new] {
   border-left-width: 8px;
 }
+.card.is-highlighted {
+  border: 3px solid #b45309;
+  border-left: 8px solid #b45309;
+  background-color: #fffbeb;
+  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.22);
+  transform: translateY(-2px);
+  transition: all 0.25s ease;
+}
 
 .ingredients {
   margin-bottom: 0;
@@ -588,6 +596,87 @@ button {
 input[type=reset] {
   border: 2px solid var(--line);
   background-color: transparent;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+.btn-secondary:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.collapsible-block {
+  margin-block: 1rem;
+}
+
+.collapsible-panel {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background-color: #faf4ec;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.75rem;
+}
+.collapsible-panel h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.collapsible-panel ul {
+  margin-bottom: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.live-preview,
+.dish-preview {
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--accent-strong);
+  background-color: #ffedd5;
+  border-left: 3px solid var(--accent);
+  border-radius: 0.25rem;
+}
+
+.preview-panel {
+  margin-block: 1rem;
+  padding: 1rem;
+  background-color: #fffdfa;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.preview-panel h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+.preview-panel p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.form-feedback {
+  margin-block: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.form-feedback.success {
+  background-color: #ecfdf5;
+  border: 2px solid #059669;
+  color: #065f46;
+}
+.form-feedback.error {
+  background-color: #fef2f2;
+  border: 2px solid #dc2626;
+  color: #991b1b;
 }
 
 @media (hover: hover) and (pointer: fine) {
