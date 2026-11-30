@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr10",
+  "name": "culinary-workshop-lr11",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 10: управляющие конструкции JavaScript (ветвления, switch, циклы), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 11: стандартные типы данных JavaScript (примитивы, коллекции Map, Set, WeakMap, WeakSet, BigInt), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

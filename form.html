@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="js/lab09.js" defer></script>
   <script src="js/lab10.js" defer></script>
+  <script src="js/lab11.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -23,6 +24,7 @@
       <li><a href="index.html#recipes">Карточки рецептов</a></li>
       <li><a href="index.html#schedule">Программа занятий</a></li>
       <li><a href="#calculator">Калькулятор продуктов</a></li>
+      <li><a href="#types">Типы данных (ЛР11)</a></li>
       <li><a href="about.html">О проекте</a></li>
       <li><a href="#top">В начало страницы</a></li>
     </ul>
@@ -210,6 +212,64 @@
         <div id="research-panel" class="collapsible-panel" hidden>
           <h3>Результаты исследования управляющих конструкций</h3>
           <pre id="research-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="types" class="calc-section">
+      <h2>Обработка стандартных типов данных (ЛР № 11)</h2>
+      <p>Анализ и форматирование параметров блюда кулинарной мастерской: <b>название блюда</b> (строка), <b>масса порции</b> (число от 0 до 1000 г), <b>доступность записи</b> (логическое значение) и <b>направление кухни</b> (коллекции Set и Map) — вариант 6.</p>
+
+      <form id="form11" class="card calc-form">
+        <fieldset>
+          <legend>Параметры блюда мастерской</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="title11">Название блюда *</label>
+              <input id="title11" name="title" required maxlength="60" placeholder="Например: Омлет с зеленью">
+              <small>Строковое значение (допустимо до 60 символов).</small>
+            </div>
+            <div class="field">
+              <label for="value11">Масса порции, г (от 0 до 1000) *</label>
+              <input id="value11" name="value" type="text" inputmode="decimal" required placeholder="Например: 250">
+              <small>Числовое значение от 0 до 1000 г (единица измерения: граммы).</small>
+            </div>
+            <div class="field">
+              <label for="cuisineCode11">Направление кухни (Map-коллекция)</label>
+              <select id="cuisineCode11" name="cuisineCode">
+                <option value="ru" selected>Русская домашняя кухня (код: ru)</option>
+                <option value="fr">Французская кулинарная классика (код: fr)</option>
+                <option value="it">Итальянская и средиземноморская кухня (код: it)</option>
+              </select>
+              <small>Подпись извлекается методом Map.get() по ключу-коду.</small>
+            </div>
+            <div class="field field-inline">
+              <input id="active11" name="active" type="checkbox" checked>
+              <label for="active11">Открыта запись на мастер-класс</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button id="types-submit-btn" type="submit">Показать данные блюда</button>
+          <button id="types-reset-btn" type="reset">Сбросить</button>
+        </div>
+      </form>
+
+      <div class="calc-output-wrapper">
+        <h3>Результаты обработки типов данных</h3>
+        <pre id="result11" class="calc-result" aria-live="polite">Нажмите «Показать данные блюда» для вывода параметров и типов.</pre>
+      </div>
+
+      <!-- Исследовательский блок типов данных (пункты 5-9) -->
+      <div class="collapsible-block">
+        <button id="toggle-types-research-btn" type="button" class="btn btn-secondary"
+                aria-expanded="false" aria-controls="types-research-panel">
+          Показать результаты исследования типов (пункты 5–9)
+        </button>
+        <div id="types-research-panel" class="collapsible-panel" hidden>
+          <h3>Результаты исследования стандартных типов JavaScript</h3>
+          <pre id="types-research-output"></pre>
         </div>
       </div>
     </section>
