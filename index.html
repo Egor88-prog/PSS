@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Гурский Егор, группа 88тп">
-  <title>Кулинарная мастерская</title>  <link rel="stylesheet" href="styles.css">
+  <title>Кулинарная мастерская</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/lab12.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -20,6 +22,7 @@
       <li><a href="#recipe">Простой рецепт</a></li>
       <li><a href="#lists">Ингредиенты и порядок работы</a></li>
       <li><a href="#recipes">Карточки рецептов</a></li>
+      <li><a href="#catalog12">Каталог массивов (ЛР12)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -196,6 +199,77 @@
             </article>
           </div>
         </section>
+
+        <section id="catalog12" class="array-section">
+          <h2>Интерактивный каталог рецептов (ЛР № 12)</h2>
+          <p>Управление массивом рецептов мастерской в оперативной памяти (вариант 6: <b>рецепты / время приготовления, мин.</b>). Реализованы добавление, удаление, поиск, сортировка и анализ числовых показателей.</p>
+
+          <!-- Форма добавления рецепта в массив -->
+          <form id="form12" class="card">
+            <fieldset>
+              <legend>Добавить новый рецепт в массив</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name12">Название рецепта *</label>
+                  <input id="name12" name="name" required placeholder="Например: Сырники с творогом">
+                  <small>Проверка на непустую строку и отсутствие дубликатов (метод <code>includes()</code>).</small>
+                </div>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <button id="add-recipe-btn12" type="submit">Добавить в массив</button>
+            </div>
+          </form>
+
+          <!-- Элементы управления массивом: удаление, сортировка, поиск -->
+          <div class="card">
+            <h3>Управление и поиск по массиву рецептов</h3>
+
+            <div class="field">
+              <label for="search12">Поиск по названию (метод <code>filter()</code>)</label>
+              <input id="search12" name="search" placeholder="Введите название для фильтрации...">
+              <small>Поиск без учёта регистра символов. Очистка поля возвращает весь список.</small>
+            </div>
+
+            <div class="array-controls">
+              <button id="remove-last12" type="button" class="btn btn-secondary">Удалить последний (метод pop)</button>
+              <button id="sort-az12" type="button" class="btn btn-secondary">Сортировать А–Я (метод sort)</button>
+              <button id="restore-order12" type="button" class="btn btn-secondary">Исходный порядок</button>
+              <button id="reset-initial12" type="button" class="btn btn-secondary">Сброс к 6 начальным</button>
+            </div>
+
+            <div class="delete-index-group">
+              <label for="delete-index12">Удаление по индексу (метод <code>splice()</code>):</label>
+              <input id="delete-index12" type="number" min="0" placeholder="Индекс 0..N-1">
+              <button id="remove-index-btn12" type="button" class="btn btn-secondary">Удалить по индексу</button>
+            </div>
+
+            <p id="message12" class="live-preview" aria-live="polite">Загрузка списка рецептов...</p>
+
+            <h4>Текущий список рецептов (вывод через DOM в <code>&lt;ul&gt;</code>):</h4>
+            <ul id="list12" class="recipe-list"></ul>
+          </div>
+
+          <!-- Сводный анализ числового массива (пункты 7 и 8) -->
+          <div class="card">
+            <h3>Анализ числового массива времени приготовления (пункты 7–8)</h3>
+            <p>Массив времени приготовления блюд в минутах: методы <code>reduce()</code>, <code>map()</code>, <code>find()</code>, <code>findIndex()</code> и <code>sort()</code>.</p>
+            <pre id="times-summary12" class="calc-result" aria-live="polite"></pre>
+          </div>
+
+          <!-- Исследовательский блок операций над массивами (пункт 9) -->
+          <div class="collapsible-block">
+            <button id="toggle-array-research-btn" type="button" class="btn btn-secondary"
+                    aria-expanded="false" aria-controls="array-research-panel">
+              Показать результаты исследования операций массивов (пункт 9)
+            </button>
+            <div id="array-research-panel" class="collapsible-panel" hidden>
+              <h3>Результаты исследования операций над массивами</h3>
+              <pre id="array-research-output"></pre>
+            </div>
+          </div>
+        </section>
+
 
         <section id="dishes">
           <h2>Блюда мастерской</h2>

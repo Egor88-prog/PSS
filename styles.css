@@ -703,6 +703,63 @@ input[type=reset] {
   word-break: break-word;
 }
 
+.array-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--line);
+}
+
+.recipe-list {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.recipe-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.35rem;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.35rem;
+}
+
+.item-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: #ffedd5;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+}
+
+.item-text {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.array-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-block: 0.75rem;
+}
+
+.delete-index-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-block: 0.5rem;
+}
+.delete-index-group input[type=number] {
+  width: 8rem;
+  margin-top: 0;
+}
+
 @media (hover: hover) and (pointer: fine) {
   a:hover {
     color: var(--accent-strong);
