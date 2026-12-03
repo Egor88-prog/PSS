@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr14",
+  "name": "culinary-workshop-lr15",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 14: пользовательские объекты и методы (фабричная функция, this и call/apply/bind, свойства и Object.hasOwn/delete/entries, поверхностное копирование, Date/Math/JSON, восстановление объектов фабрикой), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 15: классы и наследование (базовый класс Занятие и наследник Мастер-класс с полем кухня, constructor и this, extends и super, прототипы и цепочка поиска свойств, Object.hasOwn/in/getPrototypeOf, Object.create и скрытие свойства, тесты), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

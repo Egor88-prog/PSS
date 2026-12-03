@@ -7,6 +7,7 @@
   <title>Кулинарная мастерская</title>
   <link rel="stylesheet" href="styles.css">
   <script src="js/lab14.js" defer></script>
+  <script src="js/lab15.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -25,6 +26,7 @@
       <li><a href="#catalog12">Каталог массивов (ЛР12)</a></li>
       <li><a href="#functions13">Функции и расчёт (ЛР13)</a></li>
       <li><a href="#objects14">Объекты и бронирование (ЛР14)</a></li>
+      <li><a href="#inheritance15">Классы и наследование (ЛР15)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -395,6 +397,32 @@
             <div id="objects-research-panel" class="collapsible-panel" hidden>
               <h3>Тесты методов и исследование свойств объектов</h3>
               <pre id="objects-research-output"></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="inheritance15" class="array-section">
+          <h2>Занятия и мастер-классы: классы и наследование (ЛР № 15)</h2>
+          <p>Объекты предыдущей работы преобразованы в экземпляры классов: базовый класс <code>Lesson15</code> (Занятие: название и места) → производный <code>MasterClass15</code> (Мастер-класс: дополнительное поле <code>cuisine</code> — кухня). Конструктор проверяет начальный ресурс, метод <code>reserve()</code> наследуется из прототипа, а <code>describe()</code> наследника вызывает <code>super.describe()</code>.</p>
+
+          <!-- Три карточки-экземпляра с кнопками (пункты 4 и 5) -->
+          <div id="cards15" class="cards"></div>
+
+          <!-- Описания объектов в pre#classes15 (по примеру задания) -->
+          <div class="card">
+            <h3>Описания объектов (метод describe)</h3>
+            <pre id="classes15" class="calc-result" aria-live="polite"></pre>
+          </div>
+
+          <!-- Исследование прототипов и тесты (пункты 6–8) -->
+          <div class="collapsible-block">
+            <button id="toggle-classes-research-btn" type="button" class="btn btn-secondary"
+                    aria-expanded="false" aria-controls="classes-research-panel">
+              Показать исследование прототипов и тесты (пункты 6–8)
+            </button>
+            <div id="classes-research-panel" class="collapsible-panel" hidden>
+              <h3>Цепочка прототипов, Object.create и тесты классов</h3>
+              <pre id="classes-research-output"></pre>
             </div>
           </div>
         </section>
