@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr15",
+  "name": "culinary-workshop-lr16",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 15: классы и наследование (базовый класс Занятие и наследник Мастер-класс с полем кухня, constructor и this, extends и super, прототипы и цепочка поиска свойств, Object.hasOwn/in/getPrototypeOf, Object.create и скрытие свойства, тесты), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 16: отложенные и асинхронные вычисления (setTimeout/clearTimeout, callback, Promise и then/catch/finally, async/await, порядок задач и микрозадач, Promise.all и performance.now, имитация загрузки и ошибки), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

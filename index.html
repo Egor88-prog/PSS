@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="js/lab14.js" defer></script>
   <script src="js/lab15.js" defer></script>
+  <script src="js/lab16.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -27,6 +28,7 @@
       <li><a href="#functions13">Функции и расчёт (ЛР13)</a></li>
       <li><a href="#objects14">Объекты и бронирование (ЛР14)</a></li>
       <li><a href="#inheritance15">Классы и наследование (ЛР15)</a></li>
+      <li><a href="#async16">Асинхронность (ЛР16)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -423,6 +425,59 @@
             <div id="classes-research-panel" class="collapsible-panel" hidden>
               <h3>Цепочка прототипов, Object.create и тесты классов</h3>
               <pre id="classes-research-output"></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="async16" class="array-section">
+          <h2>Асинхронная загрузка и отложенные действия (ЛР № 16)</h2>
+          <p>Вариант 6: <b>список мастер-классов</b> и <b>напоминание о записи</b>. Загрузка имитируется локально через <code>setTimeout</code>, поэтому подключение к Интернету не требуется. Сравниваются обратный вызов, <code>Promise</code> и <code>async/await</code>; исследуется порядок выполнения команд и обработка ошибки.</p>
+
+          <!-- Загрузка данных: callback, Promise, async/await (пункты 1, 3, 4) -->
+          <div class="card">
+            <h3>Загрузка списка мастер-классов</h3>
+            <p>Данные приходят через 800 мс. Во время ожидания кнопка заблокирована, при любом исходе <code>finally</code> восстанавливает её.</p>
+            <div class="array-controls">
+              <button id="load16" type="button" class="btn btn-secondary">Загрузить мастер-классы</button>
+              <div class="field field-inline">
+                <input id="fail16" type="checkbox">
+                <label for="fail16">Имитировать ошибку</label>
+              </div>
+            </div>
+            <p id="status16" class="live-preview" role="status">Нажмите «Загрузить мастер-классы».</p>
+            <pre id="data16" class="calc-result" aria-live="polite"></pre>
+          </div>
+
+          <!-- Отложенное напоминание с отменой (пункт 2) -->
+          <div class="card">
+            <h3>Отложенное напоминание о записи</h3>
+            <p>Таймер на 3 секунды. Идентификатор хранится в переменной; повторный запуск отменяет предыдущий таймер.</p>
+            <div class="array-controls">
+              <button id="remind16" type="button" class="btn btn-secondary">Напомнить через 3 секунды</button>
+              <button id="cancel-remind16" type="button" class="btn btn-secondary">Отменить напоминание</button>
+            </div>
+            <p id="remind-status16" class="live-preview" aria-live="polite">Напоминание не запланировано.</p>
+          </div>
+
+          <!-- Измерения: последовательный await и Promise.all (пункт 6) -->
+          <div class="card">
+            <h3>Сравнение последовательного await и Promise.all</h3>
+            <p>Две независимые операции с задержками 600 и 900 мс; длительность измеряется через <code>performance.now()</code>.</p>
+            <div class="array-controls">
+              <button id="measure16" type="button" class="btn btn-secondary">Сравнить ожидание (600 и 900 мс)</button>
+            </div>
+            <pre id="measure-output16" class="calc-result" aria-live="polite">Нажмите «Сравнить ожидание», чтобы измерить длительность двух способов.</pre>
+          </div>
+
+          <!-- Исследование асинхронности (пункты 3, 5, 6) -->
+          <div class="collapsible-block">
+            <button id="toggle-async-research-btn" type="button" class="btn btn-secondary"
+                    aria-expanded="false" aria-controls="async-research-panel">
+              Показать исследование асинхронности (пункты 3, 5, 6)
+            </button>
+            <div id="async-research-panel" class="collapsible-panel" hidden>
+              <h3>Порядок выполнения, callback/Promise и измерения</h3>
+              <pre id="async-research-output"></pre>
             </div>
           </div>
         </section>
