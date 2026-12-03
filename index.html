@@ -6,7 +6,7 @@
   <meta name="author" content="Гурский Егор, группа 88тп">
   <title>Кулинарная мастерская</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="js/lab13.js" defer></script>
+  <script src="js/lab14.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -24,6 +24,7 @@
       <li><a href="#recipes">Карточки рецептов</a></li>
       <li><a href="#catalog12">Каталог массивов (ЛР12)</a></li>
       <li><a href="#functions13">Функции и расчёт (ЛР13)</a></li>
+      <li><a href="#objects14">Объекты и бронирование (ЛР14)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -203,7 +204,7 @@
 
         <section id="catalog12" class="array-section">
           <h2>Интерактивный каталог рецептов (ЛР № 12)</h2>
-          <p>Управление массивом рецептов мастерской в оперативной памяти (вариант 6: <b>рецепты / время приготовления, мин.</b>). Реализованы добавление, удаление, поиск, сортировка и анализ числовых показателей. В ЛР13 сценарий каталога переработан: проверка данных, вычисления и вывод вынесены в отдельные функции файла <code>js/lab13.js</code>, поведение сохранено.</p>
+          <p>Управление массивом рецептов мастерской в оперативной памяти (вариант 6: <b>рецепты / время приготовления, мин.</b>). Реализованы добавление, удаление, поиск, сортировка и анализ числовых показателей. В ЛР13–14 сценарий каталога переработан: проверка данных, вычисления и вывод вынесены в отдельные функции файла <code>js/lab14.js</code> (копия lab13.js), поведение сохранено.</p>
 
           <!-- Форма добавления рецепта в массив -->
           <form id="form12" class="card">
@@ -322,6 +323,78 @@
             <div id="functions-research-panel" class="collapsible-panel" hidden>
               <h3>Тесты вычислительных функций и исследование замыканий</h3>
               <pre id="functions-research-output"></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="objects14" class="array-section">
+          <h2>Мастер-классы: бронирование мест (ЛР № 14)</h2>
+          <p>Пользовательские объекты с методами: вариант 6 — <b>мастер-класс / доступные места</b>. Сценарий <code>js/lab14.js</code> создан копированием <code>js/lab13.js</code> и подключён вместо него, поэтому функционал ЛР12–13 сохранён. Фабрика <code>createWorkshop14()</code> создаёт объекты со свойствами <code>id</code>, <code>title</code>, <code>places</code>, <code>active</code> и методами <code>describe()</code> и <code>reserve(amount)</code>.</p>
+
+          <!-- Три карточки объектов из массива (пункт 4) -->
+          <div id="cards14" class="cards"></div>
+          <p id="summary14" class="live-preview" aria-live="polite"></p>
+
+          <!-- Форма выбора объекта и редактирования названия (пункт 5) -->
+          <form id="form14" class="card calc-form">
+            <fieldset>
+              <legend>Выбор мастер-класса и редактирование свойств</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="select14">Мастер-класс</label>
+                  <select id="select14" name="workshop"></select>
+                  <small>Объект выбирается по ключу <code>id</code>; действие на одной карточке не меняет другие.</small>
+                </div>
+                <div class="field">
+                  <label for="title14-input">Новое название *</label>
+                  <input id="title14-input" name="title" maxlength="60" placeholder="Например: Омлет с зеленью и сыром">
+                  <small>Свойство изменяется по ключу в квадратных скобках: <code>item["title"]</code>. Пустая строка отклоняется.</small>
+                </div>
+                <div class="field field-inline">
+                  <input id="active14" name="active" type="checkbox" checked>
+                  <label for="active14">Доступен для бронирования</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button id="edit-submit-btn14" type="submit">Применить изменения</button>
+            </div>
+          </form>
+          <p id="message14" class="live-preview" aria-live="polite">Выберите мастер-класс и измените его название или доступность.</p>
+
+          <!-- Временное свойство note и характеристики объекта (пункт 6) -->
+          <div class="card">
+            <h3>Свойства выбранного объекта</h3>
+            <div class="array-controls">
+              <button id="add-note14" type="button" class="btn btn-secondary">Добавить заметку (note)</button>
+              <button id="remove-note14" type="button" class="btn btn-secondary">Удалить заметку (delete)</button>
+              <button id="show-props14" type="button" class="btn btn-secondary">Показать характеристики (Object.entries)</button>
+            </div>
+            <p id="note-status14" class="live-preview" aria-live="polite">Временное свойство note отсутствует.</p>
+            <pre id="properties14" class="calc-result" aria-live="polite"></pre>
+          </div>
+
+          <!-- JSON: данные без методов и восстановление фабрикой (пункт 9) -->
+          <div class="card">
+            <h3>JSON: сохранение данных и восстановление объектов</h3>
+            <div class="array-controls">
+              <button id="save-json14" type="button" class="btn btn-secondary">Сохранить в JSON</button>
+              <button id="restore-json14" type="button" class="btn btn-secondary">Восстановить из JSON</button>
+            </div>
+            <p id="json-status14" class="live-preview" aria-live="polite">JSON хранит только данные: методы при stringify пропускаются.</p>
+            <pre id="json14" class="calc-result" aria-live="polite">Нажмите «Сохранить в JSON», чтобы увидеть данные объектов.</pre>
+          </div>
+
+          <!-- Исследование объектов и тесты (пункты 7 и 10) -->
+          <div class="collapsible-block">
+            <button id="toggle-objects-research-btn" type="button" class="btn btn-secondary"
+                    aria-expanded="false" aria-controls="objects-research-panel">
+              Показать результаты исследования объектов (пункты 7–10)
+            </button>
+            <div id="objects-research-panel" class="collapsible-panel" hidden>
+              <h3>Тесты методов и исследование свойств объектов</h3>
+              <pre id="objects-research-output"></pre>
             </div>
           </div>
         </section>
