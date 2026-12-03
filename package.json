@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr12",
+  "name": "culinary-workshop-lr13",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 12: работа с массивами данных в JavaScript (методы push/pop/splice/slice, поиск, фильтрация filter, сортировка localeCompare, вычисления reduce/map/find), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 13: использование функций в JavaScript (проверка данных, вычисления и вывод в отдельных функциях, значение по умолчанию, rest/spread, callback в map/filter, счётчики на замыканиях, тесты вычислений), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

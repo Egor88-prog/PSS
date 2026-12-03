@@ -6,7 +6,7 @@
   <meta name="author" content="Гурский Егор, группа 88тп">
   <title>Кулинарная мастерская</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="js/lab12.js" defer></script>
+  <script src="js/lab13.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -23,6 +23,7 @@
       <li><a href="#lists">Ингредиенты и порядок работы</a></li>
       <li><a href="#recipes">Карточки рецептов</a></li>
       <li><a href="#catalog12">Каталог массивов (ЛР12)</a></li>
+      <li><a href="#functions13">Функции и расчёт (ЛР13)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -202,7 +203,7 @@
 
         <section id="catalog12" class="array-section">
           <h2>Интерактивный каталог рецептов (ЛР № 12)</h2>
-          <p>Управление массивом рецептов мастерской в оперативной памяти (вариант 6: <b>рецепты / время приготовления, мин.</b>). Реализованы добавление, удаление, поиск, сортировка и анализ числовых показателей.</p>
+          <p>Управление массивом рецептов мастерской в оперативной памяти (вариант 6: <b>рецепты / время приготовления, мин.</b>). Реализованы добавление, удаление, поиск, сортировка и анализ числовых показателей. В ЛР13 сценарий каталога переработан: проверка данных, вычисления и вывод вынесены в отдельные функции файла <code>js/lab13.js</code>, поведение сохранено.</p>
 
           <!-- Форма добавления рецепта в массив -->
           <form id="form12" class="card">
@@ -270,6 +271,60 @@
           </div>
         </section>
 
+
+        <section id="functions13" class="array-section">
+          <h2>Расчёт массы продукта и функции (ЛР № 13)</h2>
+          <p>Сценарий <code>js/lab13.js</code> создан копированием <code>js/lab12.js</code> и переработкой: повторяющиеся проверка данных, вычисления и вывод вынесены в отдельные функции. Тематический расчёт варианта 6: <b>количество порций × масса продукта</b>, значение по умолчанию — <b>100 г</b>. Счётчики успешных действий построены на замыканиях.</p>
+
+          <!-- Форма тематического расчёта ЛР13 (пункты 2–6) -->
+          <form id="form13" class="card calc-form">
+            <fieldset>
+              <legend>Параметры расчёта массы продукта</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="count13">Количество порций (от 1 до 10) *</label>
+                  <input id="count13" name="count" type="number" min="1" max="10" step="1" required value="2">
+                  <small>Проверяется функцией <code>readInteger13()</code>: строка преобразуется в целое число или <code>null</code> без обращения к DOM.</small>
+                </div>
+                <div class="field">
+                  <label for="mass13">Масса продукта на одну порцию, г</label>
+                  <input id="mass13" name="mass" type="number" min="10" max="1000" step="1" placeholder="100">
+                  <small>Необязательное поле: целое число от 10 до 1000 г. Пустое поле включает значение по умолчанию — 100 г (параметр <code>gramsPerPortion = 100</code>).</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button id="calc-submit-btn13" type="submit">Рассчитать массу</button>
+              <button id="calc-reset-btn13" type="reset">Сбросить расчёт</button>
+            </div>
+          </form>
+
+          <div class="calc-output-wrapper">
+            <h3>Результат расчёта</h3>
+            <pre id="result13" class="calc-result" aria-live="polite">Нажмите «Рассчитать массу» для формирования расчёта.</pre>
+          </div>
+
+          <!-- Счётчики-замыкания (пункты 6 и 9) -->
+          <div class="card">
+            <h3>Счётчики успешных действий (замыкания)</h3>
+            <p>Каждый счётчик создан однократным вызовом <code>makeCounter13()</code> до регистрации обработчиков и хранит собственную переменную <code>count</code> в лексическом окружении. Ошибка ввода счётчик не увеличивает, сброс формы состояние не обнуляет.</p>
+            <p id="calc-counter13" class="live-preview" aria-live="polite">Счётчик расчётов формы (замыкание № 1): 0</p>
+            <p id="catalog-counter13" class="live-preview" aria-live="polite">Счётчик действий каталога (замыкание № 2): 0</p>
+          </div>
+
+          <!-- Тесты вычислительных функций и исследование замыканий (пункты 2–10) -->
+          <div class="collapsible-block">
+            <button id="toggle-functions-research-btn" type="button" class="btn btn-secondary"
+                    aria-expanded="false" aria-controls="functions-research-panel">
+              Показать результаты исследования функций и тесты (пункты 2–10)
+            </button>
+            <div id="functions-research-panel" class="collapsible-panel" hidden>
+              <h3>Тесты вычислительных функций и исследование замыканий</h3>
+              <pre id="functions-research-output"></pre>
+            </div>
+          </div>
+        </section>
 
         <section id="dishes">
           <h2>Блюда мастерской</h2>
