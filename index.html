@@ -28,6 +28,7 @@
       <li><a href="#objects14">Объекты и бронирование (ЛР14)</a></li>
       <li><a href="#inheritance15">Классы и наследование (ЛР15)</a></li>
       <li><a href="#async16">Асинхронность (ЛР16)</a></li>
+      <li><a href="#browser18">Браузер и разделы (ЛР18)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -490,6 +491,41 @@
               <pre id="async-research-output"></pre>
             </div>
           </div>
+        </section>
+
+        <section id="browser18" class="array-section">
+          <h2>Панель браузера и внутренняя навигация (ЛР № 18)</h2>
+          <p>Взаимодействие с программой просмотра средствами <b>BOM</b>: <code>window</code>, <code>screen</code>, <code>navigator</code>, <code>location</code>, <code>history</code>. Переключение тематических разделов (вариант 6: <b>мастер-классы</b> и <b>рецепты</b>) выполняется по фрагменту URL без перезагрузки страницы; <code>popstate</code> восстанавливает представление при возврате по истории.</p>
+          <div class="card">
+            <h3>Сведения о браузере</h3>
+            <p id="info18" role="status"></p>
+            <p id="viewport18" class="item-badge"></p>
+            <div class="array-controls">
+              <button id="route18" type="button" class="btn btn-secondary">Мастер-классы</button>
+              <button id="route18-recipes" type="button" class="btn btn-secondary">Рецепты</button>
+              <button id="back18" type="button" class="btn btn-secondary">Назад</button>
+              <button id="top18" type="button" class="btn btn-secondary">Наверх</button>
+            </div>
+            <p class="live-preview">«Мастер-классы» и «Рецепты» переключают раздел по фрагменту (<code>pushState</code>, без перезагрузки). «Назад» возвращает по истории вкладки. Оформление ограничений — через CSS-медиазапросы.</p>
+          </div>
+        </section>
+
+        <section id="masterclasses18" class="array-section" hidden>
+          <h2>Мастер-классы</h2>
+          <p>Тематический раздел (вариант 6). Список заполняется из единого источника данных сайта (<code>js/data.js</code>); запись — через <a href="form.html">форму записи на мастер-класс</a>.</p>
+          <ul id="masterclasses-list18" class="recipe-list"></ul>
+        </section>
+
+        <section id="recipes18" class="array-section" hidden>
+          <h2>Рецепты</h2>
+          <p>Тематический раздел (вариант 6): рецепты блюд, которые готовим на мастер-классах.</p>
+          <ul class="recipe-list">
+            <li>Омлет с зеленью — взбиваем яйца с молоком, жарим с укропом (10 минут).</li>
+            <li>Яблочный пирог — песочная основа, яблоки с корицей, выпечка 40 минут.</li>
+            <li>Крем-суп из тыквы — тыква с луком и сливками, 25 минут.</li>
+            <li>Сырники с манкой — творог с манкой и изюмом, обжариваем на масле (20 минут).</li>
+            <li>Ягодный мусс — взбитые белки с ягодным пюре, десерт без выпечки (15 минут).</li>
+          </ul>
         </section>
 
         <section id="dishes">

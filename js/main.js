@@ -21,6 +21,9 @@ import render, {
 } from "./ui.js";
 import { load16, loadCallback16, loadSchedule16, loadProducts16 } from "./service.js";
 
+// Работа № 18: панель BOM и внутренняя навигация (импорт для эффекта, без обычного script).
+import "./lab18.js";
+
 // Связка данных и модели (пункт 4): записи превращаются в экземпляры классов.
 const lessons = masterClasses.map(record => record.cuisine
   ? new MasterClass15(record.title, record.places, record.cuisine)
