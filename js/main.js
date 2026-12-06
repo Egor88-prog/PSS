@@ -23,6 +23,8 @@ import { load16, loadCallback16, loadSchedule16, loadProducts16 } from "./servic
 
 // Работа № 18: панель BOM и внутренняя навигация (импорт для эффекта, без обычного script).
 import "./lab18.js";
+// Работа № 19: доступ к элементам DOM, поиск и выделение карточек.
+import "./lab19.js";
 
 // Связка данных и модели (пункт 4): записи превращаются в экземпляры классов.
 const lessons = masterClasses.map(record => record.cuisine

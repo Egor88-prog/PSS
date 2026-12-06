@@ -29,6 +29,7 @@
       <li><a href="#inheritance15">Классы и наследование (ЛР15)</a></li>
       <li><a href="#async16">Асинхронность (ЛР16)</a></li>
       <li><a href="#browser18">Браузер и разделы (ЛР18)</a></li>
+      <li><a href="#recipes19">Картотека рецептов (ЛР19)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -276,6 +277,43 @@
           </div>
         </section>
 
+
+        <!-- Картотека рецептов: поиск и выделение карточек (ЛР № 19) -->
+        <section id="recipes19" class="array-section">
+          <h2>Картотека рецептов: поиск и выделение карточек (ЛР № 19)</h2>
+          <p>Тематический каталог рецептов (вариант 6): карточки в категориях <code>main</code> и <code>dessert</code>. Поиск выполняется без учёта регистра по тексту карточки, совпадения выделяются классом <code>found</code> (outline 2px #245b87). Поиск ограничен контейнером <code>#catalog19</code> и не затрагивает карточки других разделов сайта.</p>
+
+          <div class="field">
+            <label for="search19">Поиск</label>
+            <input id="search19" type="search" placeholder="Например: пирог, омлет, мусс…">
+          </div>
+          <p id="count19" role="status"></p>
+          <p id="kind-count19" class="live-preview"></p>
+
+          <section id="catalog19" aria-label="Картотека рецептов мастерской">
+            <article class="card" data-kind="main"><h3>Сырники с манкой</h3><p>Творог, манка, изюм; обжариваем на масле. Время приготовления: 20 минут.</p></article>
+            <article class="card" data-kind="main"><h3>Омлет с зеленью</h3><p>Яйца, молоко, укроп, петрушка; готовится на сковороде. Время приготовления: 10 минут.</p></article>
+            <article class="card" data-kind="main"><h3>Крем-суп из тыквы</h3><p>Тыква, лук, сливки и мускатный орех, взбивается до кремовой текстуры. Время приготовления: 25 минут.</p></article>
+            <article class="card" data-kind="dessert"><h3>Яблочный пирог</h3><p>Песочная основа, яблоки с корицей; выпекается около 40 минут. Подаём тёплым.</p></article>
+            <article class="card" data-kind="dessert"><h3>Ягодный мусс</h3><p>Ягодное пюре с взбитыми белками; десерт без выпечки. Время приготовления: 15 минут.</p></article>
+          </section>
+
+          <div class="array-controls">
+            <button id="probe19" type="button" class="btn btn-secondary">Сравнить живую и статическую коллекции</button>
+          </div>
+          <p id="probe-output19" class="live-preview">Нажмите кнопку, чтобы добавить временную карточку и сравнить длины живой и статической коллекций.</p>
+
+          <div class="collapsible-block">
+            <button id="toggle-dom-research-btn" type="button" class="btn btn-secondary"
+                    aria-expanded="false" aria-controls="dom-research-panel">
+              Показать исследование DOM (пункты 3, 5–8)
+            </button>
+            <div id="dom-research-panel" class="collapsible-panel" hidden>
+              <h3>Сравнение методов доступа и коллекций (ЛР № 19)</h3>
+              <pre id="dom-research-output"></pre>
+            </div>
+          </div>
+        </section>
 
         <section id="functions13" class="array-section">
           <h2>Расчёт массы продукта и функции (ЛР № 13)</h2>

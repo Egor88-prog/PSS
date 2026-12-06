@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr18",
+  "name": "culinary-workshop-lr19",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 18: BOM — панель сведений о браузере (innerWidth/innerHeight, screen, navigator.language, location, history), внутренняя навигация pushState/popstate по разделам «Мастер-классы»/«Рецепты», matchMedia для узкой области, модуль js/lab18.js подключается из main.js; модульная структура ESM (ЛР17), сценарии DHTML, SCSS и sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 19: DOM — getElementById/querySelector/querySelectorAll/getElementsByClassName/getElementsByTagName, поиск по тексту без учёта регистра, класс .found (outline), живая HTMLCollection и статический NodeList, селектор атрибута [data-kind], поиск внутри контейнера #catalog19; модуль js/lab19.js импортируется из main.js; ESM (ЛР17), BOM (ЛР18), DHTML, SCSS и sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

@@ -515,6 +515,11 @@ input[type="reset"] {
   border-radius: 0.25rem;
 }
 
+/* Найденные поиском карточки (ЛР № 19) */
+.found {
+  outline: 2px solid #245b87;
+}
+
 .item-text {
   font-weight: 600;
   color: var(--text);
