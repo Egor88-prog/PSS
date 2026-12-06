@@ -7,8 +7,7 @@
   <title>Кулинарная мастерская</title>
   <link rel="stylesheet" href="styles.css">
   <script src="js/lab14.js" defer></script>
-  <script src="js/lab15.js" defer></script>
-  <script src="js/lab16.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -467,6 +466,17 @@
               <button id="measure16" type="button" class="btn btn-secondary">Сравнить ожидание (600 и 900 мс)</button>
             </div>
             <pre id="measure-output16" class="calc-result" aria-live="polite">Нажмите «Сравнить ожидание», чтобы измерить длительность двух способов.</pre>
+          </div>
+
+          <!-- Модули (ЛР № 17) -->
+          <div class="card">
+            <h3>Модули и динамическая справка (ЛР № 17)</h3>
+            <p>Сценарий сайта разделён на модули: <code>js/data.js</code> (данные), <code>js/model.js</code> (классы работы № 15), <code>js/service.js</code> (имитация загрузки работы № 16), <code>js/ui.js</code> (отображение, <code>export default</code>) и <code>js/main.js</code> (точка входа). Список ниже выводится функцией отображения из <code>js/ui.js</code>. Справка загружается отдельным модулем <code>js/help.js</code> только по нажатию кнопки.</p>
+            <ul id="list17"></ul>
+            <div class="array-controls">
+              <button id="help17-btn" type="button" class="btn btn-secondary">Как записаться на мастер-класс</button>
+            </div>
+            <p id="help17-output" class="live-preview" role="status" hidden></p>
           </div>
 
           <!-- Исследование асинхронности (пункты 3, 5, 6) -->

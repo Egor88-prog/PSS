@@ -1,89 +1,54 @@
-"use strict";
-
 /* ==========================================================================
-   Лабораторная работа № 15
+   js/ui.js — модуль интерфейса (ЛР № 17)
    Кулинарная мастерская (вариант 6)
-   Создание классов и методов классов. Реализация механизма наследования
-   свойств и методов.
-   Индивидуальное задание: Занятие → мастер-класс; дополнительное поле — кухня.
 
-   Сайт работы № 14 сохранён: сценарий js/lab14.js продолжает работать,
-   а js/lab15.js подключается дополнительно и добавляет блок классов.
-   Объекты предыдущей работы (мастер-классы с местами) преобразованы
-   в экземпляры классов с базовым классом и наследником.
+   Отображение списков, карточек, описаний и отчётов исследований.
+   Экспорт по умолчанию — функция отображения (по примеру задания):
+   принимает корневой элемент и объекты с методом describe().
+   Именованные экспорты — остальные функции отображения.
+   Модули работают в строгом режиме; верхнеуровневые переменные модуля
+   не становятся свойствами window.
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Часть 1. Базовый класс и наследник (пункты 2 и 3).
-   Класс объявляется до использования; экземпляр создаётся оператором new.
-   -------------------------------------------------------------------------- */
+import { Lesson15, MasterClass15 } from "./model.js";
 
-// Базовый класс «Занятие»: название и числовой ресурс (места).
-// Конструктор проверяет начальное значение ресурса (пункт 2).
-class Lesson15 {
-  constructor(title, places) {
-    if (!Number.isInteger(places) || places < 0) {
-      throw new Error("Некорректное число мест: ожидается целое число ≥ 0");
-    }
-    // Через this записываются собственные свойства экземпляра.
-    this.title = title;
-    this.places = places;
-  }
-
-  // Обычные методы находятся в прототипе класса и общие для всех экземпляров.
-  reserve() {
-    if (this.places === 0) return false;
-    this.places -= 1;
-    return true;
-  }
-
-  describe() {
-    return `${this.title}: свободно ${this.places} мест`;
-  }
+// Экспорт по умолчанию: функция отображения (единственная в модуле).
+// Пункт 3 задания: экспорт по умолчанию используется для функции отображения.
+export default function render(root, items) {
+  if (!root) return;
+  const nodes = items.map(item => {
+    const li = document.createElement("li");
+    li.textContent = item.describe();
+    return li;
+  });
+  root.replaceChildren(...nodes);
 }
 
-// Производный класс «Мастер-класс» (пункт 3): дополнительное поле «кухня»
-// и переопределённый describe(), вызывающий реализацию родителя через super.
-class MasterClass15 extends Lesson15 {
-  constructor(title, places, cuisine) {
-    // super(...) вызывает конструктор родителя; до него обращаться к this нельзя.
-    super(title, places);
-    this.cuisine = cuisine;
-  }
-
-  describe() {
-    return `${super.describe()} — кухня: ${this.cuisine}`;
-  }
+// Вспомогательный вывод текущего состояния занятий в список-демонстрацию
+// связки data → model → ui (<ul id="list17">).
+export function renderList17(items) {
+  render(document.querySelector("#list17"), items);
 }
 
-// Не менее трёх экземпляров, включая два объекта наследника (пункт 4).
-// Это объекты предыдущей работы, преобразованные в экземпляры классов.
-const lessons15 = [
-  new Lesson15("Омлет с зеленью", 8),
-  new MasterClass15("Яблочный пирог", 6, "Русская домашняя"),
-  new MasterClass15("Тыквенный крем-десерт", 4, "Французская классика")
-];
-
 /* --------------------------------------------------------------------------
-   Часть 2. Вывод карточек и описаний на страницу (пункты 4 и 5).
+   Карточки и описания занятий (работа № 15).
    -------------------------------------------------------------------------- */
-
-const cards15 = document.querySelector("#cards15");
-const classesOutput15 = document.querySelector("#classes15");
 
 // Описания объектов в <pre id="classes15"> (по примеру задания).
-function renderDescriptions15() {
-  if (!classesOutput15) return;
-  classesOutput15.textContent = lessons15.map(item => item.describe()).join("\n");
+export function renderDescriptions15(items) {
+  const output = document.querySelector("#classes15");
+  if (!output) return;
+  output.textContent = items.map(item => item.describe()).join("\n");
 }
 
 // Карточки с кнопками действия. Обработчик через обёртку () => item.reserve()
 // сохраняет this объекта; ресурс уменьшается только при положительном остатке.
-function renderCards15() {
-  if (!cards15) return;
-  cards15.replaceChildren();
+export function renderCards15(items) {
+  const container = document.querySelector("#cards15");
+  if (!container) return;
+  container.replaceChildren();
 
-  lessons15.forEach((item, index) => {
+  items.forEach((item, index) => {
     const article = document.createElement("article");
     article.className = "card effect-card";
     article.id = `card15-${index}`;
@@ -111,11 +76,13 @@ function renderCards15() {
     reserveBtn.className = "btn btn-secondary";
     reserveBtn.textContent = "Забронировать 1 место";
 
-    // Обёртка (пункт 5): метод вызывается на своём экземпляре.
+    // Обёртка: метод вызывается на своём экземпляре; после бронирования
+    // обновляются карточки, описания и список-демонстрация модулей.
     reserveBtn.addEventListener("click", () => {
       const ok = item.reserve();
-      renderCards15();
-      renderDescriptions15();
+      renderCards15(items);
+      renderDescriptions15(items);
+      renderList17(items);
       const msgNode = document.querySelector(`#card-message15-${index}`);
       if (msgNode) {
         msgNode.textContent = ok
@@ -133,17 +100,13 @@ function renderCards15() {
     cardMessage.textContent = "Нажмите кнопку, чтобы уменьшить число свободных мест.";
 
     article.append(heading, typeLine, description, controls, cardMessage);
-    cards15.append(article);
+    container.append(article);
   });
 }
 
-renderCards15();
-renderDescriptions15();
 
 /* --------------------------------------------------------------------------
-   Часть 3. Исследование прототипов и тесты (пункты 6, 7 и 8).
-   Цепочка прототипов и опыт со скрытием свойства выводятся в консоль
-   и в раскрывающийся блок страницы.
+   Исследование классов и прототипов (работа № 15, пункты 6–8).
    -------------------------------------------------------------------------- */
 
 // Сравнение результата с ожиданием: строка отчёта + console.assert.
@@ -163,14 +126,14 @@ function creationError15(factoryCall) {
   }
 }
 
-function runClassesResearch15() {
+export function runClassesResearch15(items) {
   const lines = [];
   lines.push("ИССЛЕДОВАНИЕ КЛАССОВ, НАСЛЕДОВАНИЯ И ПРОТОТИПОВ (ЛР № 15):");
   lines.push("==========================================================\n");
 
   // 1. Собственные поля и унаследованные методы (пункт 6)
   lines.push("1. Собственные поля экземпляра и методы прототипа (пункт 6):");
-  const sample15 = lessons15[1]; // экземпляр наследника MasterClass15
+  const sample15 = items[1]; // экземпляр наследника MasterClass15
   lines.push(check15('Object.hasOwn(sample, "title")', Object.hasOwn(sample15, "title"), true));
   lines.push(check15('Object.hasOwn(sample, "places")', Object.hasOwn(sample15, "places"), true));
   lines.push(check15('Object.hasOwn(sample, "cuisine")', Object.hasOwn(sample15, "cuisine"), true));
@@ -255,24 +218,60 @@ function runClassesResearch15() {
   return lines.join("\n");
 }
 
-const classesResearchReport15 = runClassesResearch15();
-console.log(classesResearchReport15);
+/* --------------------------------------------------------------------------
+   Отчёт об асинхронности (работа № 16, пункты 5–7).
+   Состояние исследования передаётся параметром state:
+   { predicted, actual, callbackResult, promiseResult, measureText }.
+   -------------------------------------------------------------------------- */
 
-const toggleClassesResearchBtn = document.querySelector("#toggle-classes-research-btn");
-const classesResearchPanel = document.querySelector("#classes-research-panel");
-const classesResearchOutput = document.querySelector("#classes-research-output");
+export function renderAsyncResearch16(state) {
+  const output = document.querySelector("#async-research-output");
+  if (!output) return;
 
-if (classesResearchOutput) {
-  classesResearchOutput.textContent = classesResearchReport15;
-}
+  const { predicted, actual, callbackResult, promiseResult, measureText } = state;
 
-if (toggleClassesResearchBtn && classesResearchPanel) {
-  toggleClassesResearchBtn.addEventListener("click", function () {
-    const isHidden = classesResearchPanel.hidden;
-    classesResearchPanel.hidden = !isHidden;
-    toggleClassesResearchBtn.setAttribute("aria-expanded", String(isHidden));
-    toggleClassesResearchBtn.textContent = isHidden
-      ? "Скрыть исследование прототипов и тесты (пункты 6–8)"
-      : "Показать исследование прототипов и тесты (пункты 6–8)";
-  });
+  const lines = [];
+  lines.push("ИССЛЕДОВАНИЕ ОТЛОЖЕННЫХ И АСИНХРОННЫХ ВЫЧИСЛЕНИЙ (ЛР № 16):");
+  lines.push("===========================================================\n");
+
+  // 1. Порядок выполнения A, B, C, D (пункт 5)
+  lines.push("1. Опыт с порядком выполнения (пункт 5):");
+  lines.push("   Код: console.log(A); setTimeout(B, 0); Promise.resolve().then(C); console.log(D);");
+  lines.push(`   Предполагаемый порядок (записан до запуска): ${predicted.join(", ")}`);
+  const actualText = actual.length === 4 ? actual.join(", ") : `${actual.join(", ")} (ожидание таймера…)`;
+  lines.push(`   Фактический порядок из консоли: ${actualText}`);
+  const orderMatches = actual.length === 4 && actual.join(",") === predicted.join(",");
+  lines.push(`   Совпадение: ${actual.length === 4 ? (orderMatches ? "да" : "нет") : "ожидается"}`);
+  lines.push("   Объяснение: синхронный код A и D выполняется сразу; затем цикл событий");
+  lines.push("   берёт микрозадачу промиса C, и только после неё задачу таймера B.");
+  lines.push("   Нулевая задержка не означает немедленный вызов.");
+
+  // 2. Callback и Promise (пункт 3)
+  lines.push("\n2. Получение массива из трёх записей (пункт 3):");
+  lines.push(`   callback: ${callbackResult}`);
+  lines.push(`   Promise:  ${promiseResult}`);
+  lines.push("   Результат одинаков, но при callback он передаётся в функцию done,");
+  lines.push("   а Promise возвращает будущий результат и обрабатывается через then/catch.");
+  lines.push("   Не всякий callback асинхронен: например, forEach вызывает callback синхронно.");
+
+  // 3. Обработка ошибки и восстановление интерфейса (пункты 4 и 7)
+  lines.push("\n3. Обработка ошибки и восстановление интерфейса (пункты 4, 7):");
+  lines.push("   Переключатель «Ошибка» приводит к reject(new Error(...));");
+  lines.push("   await передаёт ошибку в catch, статус показывает её текст;");
+  lines.push("   finally возвращает кнопку в рабочее состояние при любом исходе.");
+  lines.push("   Во время ожидания кнопка загрузки заблокирована (disabled),");
+  lines.push("   но остальные кнопки сайта продолжают работать: await не блокирует страницу.");
+
+  // 4. Отложенное напоминание (пункт 2)
+  lines.push("\n4. Отложенное напоминание с отменой (пункт 2):");
+  lines.push("   setTimeout сохраняет идентификатор в reminderTimer16;");
+  lines.push("   clearTimeout(reminderTimer16) отменяет действие до срабатывания;");
+  lines.push("   повторный запуск сначала отменяет предыдущий таймер, поэтому");
+  lines.push("   сообщение появляется только один раз.");
+
+  // 5. Измерения (пункт 6)
+  lines.push("\n5. Измерение способов ожидания (пункт 6):");
+  lines.push(measureText.split("\n").map(line => `   ${line}`).join("\n"));
+
+  output.textContent = lines.join("\n");
 }

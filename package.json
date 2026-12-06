@@ -1,12 +1,13 @@
 {
-  "name": "culinary-workshop-lr16",
+  "name": "culinary-workshop-lr17",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 16: отложенные и асинхронные вычисления (setTimeout/clearTimeout, callback, Promise и then/catch/finally, async/await, порядок задач и микрозадач, Promise.all и performance.now, имитация загрузки и ошибки), сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 17: модули JavaScript (ESM): js/data.js (данные), js/model.js (классы из ЛР15, именованные экспорты), js/service.js (имитация загрузки из ЛР16), js/ui.js (экспорт по умолчанию — функция отображения), js/main.js (точка входа, единственный тег type=module), js/help.js (динамический import() по кнопке); сценарии DHTML, исходники SCSS и сборка CSS препроцессором sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"
   },
   "devDependencies": {
     "sass": "^1.86.3"
-  }
+  },
+  "type": "module"
 }
