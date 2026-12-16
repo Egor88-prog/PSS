@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr20",
+  "name": "culinary-workshop-lr21",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 20: иерархическая навигация по DOM, children/childNodes, closest, contains, соседние карточки и делегирование click; сохранены работы 17–19, ESM, BOM, SCSS и sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 21: создание, редактирование и удаление DOM-записей, переключение состояния набора, безопасный textContent и делегирование событий; сохранены работы 17–20, ESM, BOM, SCSS и sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

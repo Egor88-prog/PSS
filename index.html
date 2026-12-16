@@ -31,6 +31,7 @@
       <li><a href="#browser18">Браузер и разделы (ЛР18)</a></li>
       <li><a href="#recipes19">Картотека рецептов (ЛР19)</a></li>
       <li><a href="#dom20">Иерархия DOM (ЛР20)</a></li>
+      <li><a href="#dom21">Редактор мастер-классов (ЛР21)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -380,6 +381,31 @@
           </section>
           <p id="info20" class="live-preview" role="status" aria-live="polite">Каталог загружается…</p>
           <p class="live-preview">Проверки: у первой карточки нажмите «Предыдущий», у последней — «Следующий» (выбор останется прежним); нажмите на пустую часть каталога (ничего не произойдёт).</p>
+        </section>
+
+        <!-- Создание, изменение и удаление записей (ЛР № 21, вариант 6) -->
+        <section id="dom21" class="array-section">
+          <h2>Редактор мастер-классов: изменение элементов DOM (ЛР № 21)</h2>
+          <p>Создавайте и редактируйте мастер-классы, переключайте состояние набора и удаляйте записи. Название ограничено 80 символами. Новые записи добавляются через DOM API и выводятся через <code>textContent</code>, поэтому введённые символы HTML показываются как текст.</p>
+
+          <form id="form21" class="card calc-form">
+            <div class="field">
+              <label for="title21">Название мастер-класса</label>
+              <input id="title21" name="title" type="text" maxlength="80" required
+                     placeholder="Например: Пироги с сезонными ягодами">
+              <small>Пробелы по краям будут удалены. Максимум — 80 символов.</small>
+            </div>
+            <div class="array-controls">
+              <button id="submit21" type="submit">Добавить мастер-класс</button>
+              <button id="cancel21" type="button" class="btn btn-secondary" hidden>Отменить редактирование</button>
+            </div>
+          </form>
+
+          <p id="count21" class="live-preview" aria-live="polite"></p>
+          <p id="empty21" class="live-preview" hidden>Список пуст. Добавьте первый мастер-класс.</p>
+          <ul id="list21" class="masterclass-list21" aria-label="Список мастер-классов"></ul>
+          <p id="status21" class="live-preview" role="status" aria-live="polite"></p>
+          <p class="live-preview">Проверьте добавление, изменение, отмену редактирования, удаление и переключение состояния. Введите, например, <code>&lt;img src=x onerror=alert(1)&gt;</code>: строка должна отобразиться буквально. Изменения существуют только до перезагрузки страницы.</p>
         </section>
 
         <section id="functions13" class="array-section">
