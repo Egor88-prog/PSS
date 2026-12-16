@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr19",
+  "name": "culinary-workshop-lr20",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 19: DOM — getElementById/querySelector/querySelectorAll/getElementsByClassName/getElementsByTagName, поиск по тексту без учёта регистра, класс .found (outline), живая HTMLCollection и статический NodeList, селектор атрибута [data-kind], поиск внутри контейнера #catalog19; модуль js/lab19.js импортируется из main.js; ESM (ЛР17), BOM (ЛР18), DHTML, SCSS и sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 20: иерархическая навигация по DOM, children/childNodes, closest, contains, соседние карточки и делегирование click; сохранены работы 17–19, ESM, BOM, SCSS и sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

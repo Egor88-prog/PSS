@@ -25,6 +25,8 @@ import { load16, loadCallback16, loadSchedule16, loadProducts16 } from "./servic
 import "./lab18.js";
 // Работа № 19: доступ к элементам DOM, поиск и выделение карточек.
 import "./lab19.js";
+// Работа № 20: иерархические переходы и делегирование событий.
+import "./lab20.js";
 
 // Связка данных и модели (пункт 4): записи превращаются в экземпляры классов.
 const lessons = masterClasses.map(record => record.cuisine

@@ -959,3 +959,14 @@ input[type=reset] {
     transform: none;
   }
 }
+
+/* Выбранная карточка при навигации по иерархии DOM (ЛР № 20) */
+.selected {
+  outline: 3px solid #245b87;
+  outline-offset: 2px;
+  background-color: #f0f7ff;
+}
+
+.recipe-cards20 {
+  margin-block: var(--space);
+}

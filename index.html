@@ -30,6 +30,7 @@
       <li><a href="#async16">Асинхронность (ЛР16)</a></li>
       <li><a href="#browser18">Браузер и разделы (ЛР18)</a></li>
       <li><a href="#recipes19">Картотека рецептов (ЛР19)</a></li>
+      <li><a href="#dom20">Иерархия DOM (ЛР20)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -313,6 +314,72 @@
               <pre id="dom-research-output"></pre>
             </div>
           </div>
+        </section>
+
+        <!-- Иерархическая навигация по дереву DOM (ЛР № 20, вариант 6) -->
+        <section id="dom20" class="array-section">
+          <h2>Иерархия DOM: выбор и переходы по рецептам (ЛР № 20)</h2>
+          <p>Каталог состоит из пяти карточек одного уровня. Нажмите «Выбрать», затем используйте переходы к соседним карточкам. Нажмите на текст внутри кнопки — обработчик всё равно найдёт кнопку через <code>closest()</code>. Вариант 6: кнопка рецепта открывает описание, переходя от кнопки к карточке и её дочернему абзацу.</p>
+
+          <h3>Дерево раздела</h3>
+          <pre id="tree-example20" class="calc-result" aria-label="Схема дерева DOM"></pre>
+          <h3>Проверка узлов и соседей</h3>
+          <pre id="tree-stats20" class="calc-result" aria-live="polite"></pre>
+
+          <section id="catalog20" class="cards recipe-cards20" aria-label="Пять рецептов для исследования иерархии DOM">
+            <article class="card" data-recipe="syrniki">
+              <h3>Сырники с манкой</h3>
+              <p class="recipe-description">Творог, манка и изюм; обжарьте до золотистой корочки и подавайте со сметаной.</p>
+              <div class="array-controls">
+                <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать</span></button>
+                <button type="button" class="btn btn-secondary" data-action="previous"><span>Предыдущий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="next"><span>Следующий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="description"><span>Описание рецепта</span></button>
+              </div>
+            </article>
+            <article class="card" data-recipe="omelet">
+              <h3>Омлет с зеленью</h3>
+              <p class="recipe-description">Яйца, молоко и свежая зелень; готовится на среднем огне около десяти минут.</p>
+              <div class="array-controls">
+                <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать</span></button>
+                <button type="button" class="btn btn-secondary" data-action="previous"><span>Предыдущий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="next"><span>Следующий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="description"><span>Описание рецепта</span></button>
+              </div>
+            </article>
+            <article class="card" data-recipe="soup">
+              <h3>Крем-суп из тыквы</h3>
+              <p class="recipe-description">Запечённая тыква со сливками, луком и мускатным орехом — нежный согревающий обед.</p>
+              <div class="array-controls">
+                <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать</span></button>
+                <button type="button" class="btn btn-secondary" data-action="previous"><span>Предыдущий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="next"><span>Следующий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="description"><span>Описание рецепта</span></button>
+              </div>
+            </article>
+            <article class="card" data-recipe="pie">
+              <h3>Яблочный пирог</h3>
+              <p class="recipe-description">Песочное тесто, яблоки и корица; выпекайте до румяной корочки и подавайте тёплым.</p>
+              <div class="array-controls">
+                <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать</span></button>
+                <button type="button" class="btn btn-secondary" data-action="previous"><span>Предыдущий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="next"><span>Следующий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="description"><span>Описание рецепта</span></button>
+              </div>
+            </article>
+            <article class="card" data-recipe="mousse">
+              <h3>Ягодный мусс</h3>
+              <p class="recipe-description">Ягодное пюре с воздушными взбитыми белками; лёгкий десерт без выпечки.</p>
+              <div class="array-controls">
+                <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать</span></button>
+                <button type="button" class="btn btn-secondary" data-action="previous"><span>Предыдущий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="next"><span>Следующий</span></button>
+                <button type="button" class="btn btn-secondary" data-action="description"><span>Описание рецепта</span></button>
+              </div>
+            </article>
+          </section>
+          <p id="info20" class="live-preview" role="status" aria-live="polite">Каталог загружается…</p>
+          <p class="live-preview">Проверки: у первой карточки нажмите «Предыдущий», у последней — «Следующий» (выбор останется прежним); нажмите на пустую часть каталога (ничего не произойдёт).</p>
         </section>
 
         <section id="functions13" class="array-section">
