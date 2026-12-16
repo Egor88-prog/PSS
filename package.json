@@ -1,7 +1,7 @@
 {
-  "name": "culinary-workshop-lr21",
+  "name": "culinary-workshop-lr22",
   "version": "1.0.0",
-  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 21: создание, редактирование и удаление DOM-записей, переключение состояния набора, безопасный textContent и делегирование событий; сохранены работы 17–20, ESM, BOM, SCSS и sass",
+  "description": "Сайт «Кулинарная мастерская» (вариант 6), лабораторная работа № 22: назначение и удаление обработчиков, делегирование, фазы распространения, once, preventDefault и stopPropagation; сохранены работы 17–21, ESM, BOM, SCSS и sass",
   "scripts": {
     "build": "sass --no-source-map scss/styles.scss styles.css",
     "watch": "sass --watch --no-source-map scss/styles.scss:styles.css"

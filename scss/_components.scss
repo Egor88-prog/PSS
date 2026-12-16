@@ -569,6 +569,19 @@ input[type="reset"] {
   margin-bottom: 0;
 }
 
+/* Панель событий и карточки мастер-классов (ЛР № 22) */
+.workshop-card22.selected {
+  outline: 3px solid #245b87;
+  outline-offset: 2px;
+  background-color: #f0f7ff;
+}
+
+#trace-output22 {
+  min-height: 6rem;
+  max-height: 18rem;
+  overflow: auto;
+}
+
 .item-text {
   font-weight: 600;
   color: var(--text);

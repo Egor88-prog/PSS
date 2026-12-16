@@ -32,6 +32,7 @@
       <li><a href="#recipes19">Картотека рецептов (ЛР19)</a></li>
       <li><a href="#dom20">Иерархия DOM (ЛР20)</a></li>
       <li><a href="#dom21">Редактор мастер-классов (ЛР21)</a></li>
+      <li><a href="#events22">Обработчики событий (ЛР22)</a></li>
       <li><a href="#dishes">Блюда мастерской</a></li>
       <li><a href="#schedule">Программа занятий</a></li>
       <li><a href="#motion">Анонс занятия</a></li>
@@ -406,6 +407,69 @@
           <ul id="list21" class="masterclass-list21" aria-label="Список мастер-классов"></ul>
           <p id="status21" class="live-preview" role="status" aria-live="polite"></p>
           <p class="live-preview">Проверьте добавление, изменение, отмену редактирования, удаление и переключение состояния. Введите, например, <code>&lt;img src=x onerror=alert(1)&gt;</code>: строка должна отобразиться буквально. Изменения существуют только до перезагрузки страницы.</p>
+        </section>
+
+        <!-- Исследование обработчиков событий (ЛР № 22, вариант 6) -->
+        <section id="events22" class="array-section">
+          <h2>Обработчики событий: мастер-классы (ЛР № 22)</h2>
+          <p>Выберите мастер-класс: общий обработчик карточек покажет список продуктов. Отключите и снова включите реакцию, проверьте добавленную после загрузки карточку, подсказку с <code>once</code>, клавишу Escape, отправку формы и фазы распространения события.</p>
+
+          <h3>Три тематические карточки</h3>
+          <div id="cards22" class="cards" aria-label="Карточки мастер-классов">
+            <article class="card workshop-card22" data-title="Итальянская кухня" data-ingredients="паста|томаты|базилик|сыр">
+              <h3>Итальянская кухня</h3>
+              <p>Готовим свежую пасту и простой томатный соус.</p>
+              <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать мастер-класс</span></button>
+            </article>
+            <article class="card workshop-card22" data-title="Домашний хлеб" data-ingredients="мука|вода|закваска|соль">
+              <h3>Домашний хлеб</h3>
+              <p>Знакомимся с тестом, расстойкой и выпечкой.</p>
+              <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать мастер-класс</span></button>
+            </article>
+            <article class="card workshop-card22" data-title="Ягодные десерты" data-ingredients="ягоды|сливки|сахар|желатин">
+              <h3>Ягодные десерты</h3>
+              <p>Собираем лёгкие десерты из сезонных ягод.</p>
+              <button type="button" class="btn btn-secondary" data-action="select"><span>Выбрать мастер-класс</span></button>
+            </article>
+          </div>
+          <div class="array-controls">
+            <button id="select-off22" type="button" class="btn btn-secondary">Отключить выбор</button>
+            <button id="select-on22" type="button" class="btn btn-secondary" disabled>Включить выбор</button>
+            <button id="add-card22" type="button" class="btn btn-secondary">Добавить карточку для проверки делегирования</button>
+          </div>
+          <p id="card-status22" class="live-preview" role="status" aria-live="polite">Выберите мастер-класс, чтобы увидеть продукты.</p>
+
+          <div class="card">
+            <h3>Подсказка с одноразовым обработчиком</h3>
+            <button id="hint-button22" type="button" class="btn btn-secondary"><span>Показать подсказку</span></button>
+            <p id="hint-output22" class="live-preview" aria-live="polite">Подсказка появится только при первом нажатии (once: true).</p>
+          </div>
+
+          <div class="card">
+            <h3>События поля ввода</h3>
+            <label for="search22">Поиск / ввод текста</label>
+            <input id="search22" type="search" placeholder="Введите любой текст; Escape очистит поле">
+            <p id="search-count22" class="live-preview" aria-live="polite"></p>
+          </div>
+
+          <form id="form22" class="card calc-form">
+            <h3>Учебная форма заявки</h3>
+            <label for="form-title22">Название мастер-класса</label>
+            <input id="form-title22" name="title" maxlength="80" required placeholder="Например: Пироги с яблоками">
+            <div class="array-controls"><button type="submit"><span>Отправить заявку</span></button></div>
+            <p id="form-output22" class="live-preview" role="status" aria-live="polite">Отправка обрабатывается без перезагрузки страницы.</p>
+          </form>
+
+          <div class="card">
+            <h3>Захват и всплытие события</h3>
+            <p>Нажмите кнопку с вложенным текстом: в журнале сначала появится захват, затем всплытие. Включите stopPropagation и нажмите проверочную кнопку ещё раз; затем отключите его, чтобы снять обработчик.</p>
+            <div class="array-controls">
+              <button id="stop-toggle22" type="button" class="btn btn-secondary">Включить stopPropagation</button>
+              <button id="stop-demo22" type="button" class="btn btn-secondary"><span>Проверить распространение</span></button>
+              <button id="clear-trace22" type="button" class="btn btn-secondary">Очистить журнал</button>
+            </div>
+            <pre id="trace-output22" class="calc-result" aria-live="polite">Журнал фаз события появится здесь.</pre>
+          </div>
         </section>
 
         <section id="functions13" class="array-section">
